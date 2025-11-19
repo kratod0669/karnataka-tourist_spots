@@ -1,0 +1,39 @@
+[
+  {
+    "id": 1,
+    "title": "Hampi Utsav",
+    "date": "2025-11-28",
+    "location": "Hampi"
+  },
+  {
+    "id": 2,
+    "title": "Badami Chalukya Heritage Day",
+    "date": "2025-12-10",
+    "location": "Badami"
+  },
+  {
+    "id": 3,
+    "title": "Gokarna Beach Festival",
+    "date": "2025-12-22",
+    "location": "Gokarna",
+    "desc": "undefined"
+  },
+  {
+    "id": 4,
+    "title": "Coorg Coffee & Culture Festival",
+    "date": "2026-01-12",
+    "location": "Coorg"
+  },
+  {
+    "id": 5,
+    "title": "Udupi Paryaya Festival",
+    "date": "2026-01-18",
+    "location": "Udupi"
+  },
+  {
+    "id": 6,
+    "title": "Murudeshwar Temple Rathotsava",
+    "date": "2026-02-09",
+    "location": "Murudeshwar"
+  }
+]

@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Admin • Karnataka Tourism</title>
+
+<!-- FontAwesome for icons -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" integrity="sha512-..." crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<style>
+  :root{
+    --purple-900:#2e1359;
+    --purple-700:#6B5B95;
+    --purple-500:#7f63ac;
+    --accent:#8a6ef7;
+    --muted:#f1eefb;
+    --card:#ffffff;
+    --success:#1aa876;
+    --danger:#ff4d4d;
+    --glass: rgba(255,255,255,0.06);
+  }
+
+  *{box-sizing:border-box}
+  body{
+    margin:0;
+    font-family: Inter, "Segoe UI", Roboto, Arial, sans-serif;
+    background: linear-gradient(180deg, #faf7ff 0%, #f3f0ff 100%);
+    color:#222;
+    min-height:100vh;
+    display:flex;
+  }
+
+  /* SIDEBAR */
+  .sidebar {
+    width:300px;
+    background:linear-gradient(180deg,var(--purple-900), var(--purple-700));
+    color:white;
+    height:100vh;
+    position:fixed;
+    left:0; top:0;
+    padding:28px 20px;
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+    box-shadow: 0 8px 30px rgba(99,57,145,0.12);
+  }
+  .brand {
+    display:flex; align-items:center; gap:12px;
+    margin-bottom:6px;
+  }
+  .brand .logo {
+    width:46px; height:46px; border-radius:10px;
+    background:linear-gradient(135deg,var(--accent), #5f4db8);
+    display:flex; align-items:center; justify-content:center;
+    font-weight:700; color:white; font-size:20px;
+    box-shadow: 0 6px 18px rgba(107,91,149,0.25);
+  }
+  .brand h1{ font-size:18px; margin:0; letter-spacing:0.2px; }
+  .brand p{ margin:0; font-size:12px; opacity:0.9 }
+
+  .nav {
+    margin-top:8px;
+    display:flex; flex-direction:column; gap:8px;
+  }
+  .nav-item {
+    display:flex; align-items:center; gap:12px;
+    padding:12px; border-radius:10px; cursor:pointer;
+    color:rgba(255,255,255,0.95); font-weight:600;
+    transition: all .18s ease;
+  }
+  .nav-item i { width:22px; text-align:center; }
+  .nav-item:hover { transform:translateX(6px); background: rgba(255,255,255,0.04); }
+  .nav-item.active { background: linear-gradient(90deg, rgba(255,255,255,0.08), rgba(255,255,255,0.03)); box-shadow: inset 0 0 0 1px rgba(255,255,255,0.02); }
+
+  .spacer { flex:1; }
+
+  .logout-btn {
+    display:flex; align-items:center; gap:10px;
+    padding:10px; border-radius:8px; background:rgba(255,255,255,0.06);
+    cursor:pointer; justify-content:center; font-weight:700;
+  }
+  .logout-btn i{ color:#ffecec; }
+  .logout-btn:hover { background: rgba(255,255,255,0.08); transform:translateY(-2px); }
+
+  /* MAIN CONTENT */
+  .main {
+    margin-left:300px;
+    padding:28px;
+    width:calc(100% - 300px);
+  }
+
+  .topbar {
+    display:flex; align-items:center; justify-content:space-between; gap:12px;
+    margin-bottom:18px;
+  }
+  .page-title { font-size:20px; font-weight:700; color:var(--purple-900); }
+  .top-actions { display:flex; gap:10px; align-items:center; }
+
+  .card {
+    background:var(--card);
+    border-radius:12px;
+    padding:16px;
+    box-shadow: 0 6px 20px rgba(99,57,145,0.06);
+  }
+
+  /* Grid layout */
+  .grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 18px;
+  align-items: start;          /* ⭐ important */
+}
+
+.col-8 {
+  grid-column: span 8;
+  align-self: start;          /* ⭐ important */
+}
+
+.col-4 {
+  grid-column: span 4;
+  align-self: start;          /* ⭐ important */
+}
+
+.list-grid,
+#panelAddSpot,
+#panelAddEvent {
+  position: relative;
+  z-index: 1;
+}
+
+
+  /* Left column (forms) wide */
+  .col-8 { grid-column: span 8; }
+  .col-4 { grid-column: span 4; }
+  .col-12 { grid-column: span 12; }
+
+  /* Form elements */
+  label{ display:block; font-size:13px; margin-top:8px; color:#333; font-weight:600;}
+  input[type="text"], input[type="date"], input[type="number"], textarea, select {
+    width:100%; padding:10px 12px; border-radius:8px; border:1px solid #eee; margin-top:8px;
+    font-size:14px; background: #fff;
+  }
+  textarea { min-height:100px; resize:vertical; }
+
+  .btn {
+    display:inline-flex; align-items:center; gap:8px; padding:10px 14px;
+    background:var(--purple-700); color:white; border-radius:8px; border:none; cursor:pointer; font-weight:700;
+  }
+  .btn.secondary { background:#eef0ff; color:var(--purple-900); border:1px solid #e6dfff; font-weight:700; }
+
+  /* Manage lists */
+  .list-grid {
+    display:grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap:16px;
+  }
+  .list-item {
+    background:white; border-radius:10px; padding:12px; box-shadow: 0 6px 18px rgba(99,57,145,0.04);
+    display:flex; gap:12px; align-items:flex-start;
+  }
+  .list-item img { width:84px; height:64px; object-fit:cover; border-radius:8px; }
+
+  .list-item .meta { flex:1; }
+  .list-item .meta h4 { margin:0 0 6px 0; font-size:15px; color:var(--purple-900); }
+  .list-item .meta p { margin:0; font-size:13px; color:#555; opacity:0.9; }
+
+  .actions { display:flex; gap:8px; margin-top:8px; }
+  .chip { padding:6px 8px; border-radius:8px; background:#f5f3ff; color:var(--purple-800); font-weight:700; font-size:12px; }
+
+  /* responsive */
+  @media (max-width:1000px){
+    .sidebar{ display:none; }
+    .main{ margin-left:0; width:100%; padding:14px; }
+    .grid{ grid-template-columns: 1fr; }
+    .col-8, .col-4, .col-12 { grid-column: auto; }
+  }
+
+  /* small helpers */
+  .muted{ color:#777; font-size:13px; }
+  .center{ text-align:center; }
+  .gap-10{ gap:10px; display:flex; }
+  .hidden{ display:none; }
+  .fade-in{ animation:fadeIn .26s ease; }
+  @keyframes fadeIn { from { opacity:0; transform: translateY(6px) } to { opacity:1; transform:none } }
+</style>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<aside class="sidebar">
+  <div class="brand">
+    <div class="logo">KT</div>
+    <div>
+      <h1>Karnataka Admin</h1>
+      <p class="muted">Tourism CMS</p>
+    </div>
+  </div>
+
+  <nav class="nav">
+    <div class="nav-item" data-target="manageSpots"><i class="fa-solid fa-map-location-dot"></i> Manage Spots</div>
+    <div class="nav-item" data-target="addSpot"><i class="fa-solid fa-plus"></i> Add Spot</div>
+
+    <div style="height:8px"></div>
+
+    <div class="nav-item" data-target="manageEvents"><i class="fa-regular fa-calendar"></i> Manage Events</div>
+    <div class="nav-item" data-target="addEvent"><i class="fa-solid fa-calendar-plus"></i> Add Event</div>
+  </nav>
+
+  <div class="spacer"></div>
+
+  <div class="logout-btn" id="logoutBtn"><i class="fa-solid fa-right-from-bracket"></i> Logout</div>
+</aside>
+
+<!-- MAIN -->
+<main class="main">
+  <div class="topbar">
+    <div>
+      <div class="page-title" id="pageTitle">Manage Spots</div>
+      <div class="muted">Manage content across the site</div>
+    </div>
+    <div class="top-actions">
+      <div id="statusMsg" class="muted"></div>
+      <button class="btn secondary" id="refreshBtn"><i class="fa-solid fa-arrows-rotate"></i> Refresh</button>
+    </div>
+  </div>
+
+  <!-- CONTENT GRID -->
+  <div class="grid">
+
+    <!-- LEFT: Forms / Editor -->
+    <div class="col-8">
+      <!-- ADD / UPDATE SPOT -->
+      <div id="panelAddSpot" class="card fade-in">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <h3 style="margin:0">Add / Update Spot</h3>
+          <div class="muted" id="spotMode">Mode: Add</div>
+        </div>
+
+        <div style="margin-top:12px;">
+          <label>Title</label>
+          <input id="title" placeholder="Spot Title">
+
+          <label>Tag</label>
+          <select id="tag">
+            <option>Nature</option><option>Heritage</option><option>Adventure</option><option>Relax</option>
+          </select>
+
+          <label>Description</label>
+          <textarea id="history" placeholder="Spot history and description"></textarea>
+
+          <div style="display:flex; gap:12px;">
+            <div style="flex:1">
+              <label>Latitude</label>
+              <input id="lat" placeholder="e.g. 12.9716">
+            </div>
+            <div style="flex:1">
+              <label>Longitude</label>
+              <input id="lon" placeholder="e.g. 77.5946">
+            </div>
+          </div>
+
+          <div style="display:flex; gap:12px; align-items:center; margin-top:10px;">
+            <div style="flex:1">
+              <label>Main Image</label>
+              <div id="editMainPreview" style="margin:8px 0"></div>
+              <input type="file" id="mainImg" accept="image/*">
+            </div>
+
+            <div style="flex:1">
+              <label>Gallery Images (multiple)</label>
+              <div id="editGalleryPreview" style="display:flex;flex-wrap:wrap;gap:8px;margin:8px 0"></div>
+              <input type="file" id="galleryImgs" multiple accept="image/*">
+            </div>
+          </div>
+
+          <div style="margin-top:12px; display:flex; gap:10px;">
+           <button type="button" class="btn" id="spotSubmitBtn">
+  <i class="fa-solid fa-floppy-disk"></i> Save Spot
+</button>
+
+<button type="button" class="btn secondary" id="spotResetBtn">
+  <i class="fa-solid fa-rotate-left"></i> Reset
+</button>
+
+            <div id="spotFeedback" class="muted" style="align-self:center"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ADD / UPDATE EVENT -->
+      <div id="panelAddEvent" class="card fade-in" style="margin-top:18px;">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <h3 style="margin:0">Add / Update Event</h3>
+          <div class="muted" id="eventMode">Mode: Add</div>
+        </div>
+
+        <div style="margin-top:12px;">
+          <label>Title</label>
+          <input id="eventTitle" placeholder="Event Title">
+
+          <label>Location</label>
+          <input id="eventLocation" placeholder="Venue / City">
+
+          <label>Date</label>
+          <input id="eventDate" type="date">
+
+          <label>Description</label>
+          <textarea id="eventDesc" placeholder="Event details"></textarea>
+
+          <div style="margin-top:12px; display:flex; gap:10px;">
+           <button type="button" class="btn" id="eventSubmitBtn">
+  <i class="fa-solid fa-calendar-plus"></i> Save Event
+</button>
+
+<button type="button" class="btn secondary" id="eventResetBtn">
+  <i class="fa-solid fa-rotate-left"></i> Reset
+</button>
+
+            <div id="eventFeedback" class="muted" style="align-self:center"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT: Lists -->
+    <div class="col-4">
+      <div class="card fade-in">
+        <h3 style="margin:0 0 10px 0">Spots</h3>
+        <div class="muted">Manage all spots — edit or remove</div>
+        <div style="height:12px"></div>
+        <div id="spotsListWrap" class="list-grid"></div>
+      </div>
+
+      <div class="card fade-in" style="margin-top:18px;">
+        <h3 style="margin:0 0 10px 0">Events</h3>
+        <div class="muted">Manage upcoming events</div>
+        <div style="height:12px"></div>
+        <div id="eventsListWrap" class="list-grid"></div>
+      </div>
+    </div>
+
+    <!-- Full width area for logs / status if needed -->
+    <div class="col-12" style="margin-top:18px;">
+      <div id="logs" class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <h4 style="margin:0">Activity</h4>
+          <div class="muted">All admin actions are logged in console</div>
+        </div>
+        <div style="margin-top:12px;" id="activityFeed"></div>
+      </div>
+    </div>
+
+  </div>
+</main>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+
+/* ================= CONFIG ================= */
+const API = "/api";
+const tokenKey = "adminToken";
+
+/* ============== AUTH GUARD ============== */
+function ensureAuth() {
+  const tk = localStorage.getItem(tokenKey);
+  if (!tk) {
+    window.location.href = "./login.html";
+    return false;
+  }
+  return true;
+}
+if (!ensureAuth()) return;
+
+/* ============ UI HELPERS ============ */
+const navItems = document.querySelectorAll(".nav-item");
+function setActive(targetId) {
+  navItems.forEach(n => n.classList.toggle("active", n.dataset.target === targetId));
+
+  const titleMap = {
+    addSpot: "Add / Update Spot",
+    manageSpots: "Manage Spots",
+    addEvent: "Add / Update Event",
+    manageEvents: "Manage Events"
+  };
+  document.getElementById("pageTitle").innerText = titleMap[targetId] || "Admin";
+
+  document.getElementById("panelAddSpot").style.display = "none";
+  document.getElementById("panelAddEvent").style.display = "none";
+
+  if (targetId === "addSpot") document.getElementById("panelAddSpot").style.display = "block";
+  if (targetId === "addEvent") document.getElementById("panelAddEvent").style.display = "block";
+}
+
+navItems.forEach(n => n.addEventListener("click", () => {
+  setActive(n.dataset.target);
+}));
+
+document.getElementById("logoutBtn").addEventListener("click", () => {
+  localStorage.removeItem(tokenKey);
+  window.location.href = "./login.html";
+});
+
+document.getElementById("refreshBtn").addEventListener("click", () => {
+  loadSpots(); 
+  loadEvents(); 
+  flashStatus("Refreshed");
+});
+
+/* FEED + STATUS */
+function feed(msg) {
+  const el = document.getElementById("activityFeed");
+  const row = document.createElement("div");
+  row.style.padding = "6px 0";
+  row.style.borderBottom = "1px dashed #eee";
+  row.className = "muted";
+  row.innerText = `${new Date().toLocaleString()}: ${msg}`;
+  el.prepend(row);
+}
+
+function flashStatus(txt, timeout = 2000) {
+  const s = document.getElementById("statusMsg");
+  s.innerText = txt;
+  setTimeout(() => { if (s.innerText === txt) s.innerText = ""; }, timeout);
+}
+
+/* AUTH HEADERS */
+function authHeaders(json = true) {
+  const t = localStorage.getItem(tokenKey);
+  return json
+    ? { "Content-Type": "application/json", "Authorization": "Bearer " + t }
+    : { "Authorization": "Bearer " + t };
+}
+
+/* SAFE FETCH */
+async function apiFetch(path, opts = {}) {
+  const token = localStorage.getItem(tokenKey);
+
+  const defaultHeaders = {};
+
+  // If body is JSON, set the content type
+  if (opts.body && typeof opts.body === "string") {
+    defaultHeaders["Content-Type"] = "application/json";
+  }
+
+  // Always include JWT token
+  if (token) {
+    defaultHeaders["Authorization"] = "Bearer " + token;
+  }
+
+  opts.headers = {
+    ...defaultHeaders,
+    ...(opts.headers || {})
+  };
+
+  const res = await fetch(API + path, opts);
+
+  if (!res.ok) {
+    const msg = await res.text();
+    throw new Error(msg);
+  }
+
+  try { return await res.json(); }
+  catch { return null; }
+}
+
+
+
+/* ========= IMAGE UPLOAD ========= */
+async function uploadImage(file) {
+  const form = new FormData();
+  form.append("photo", file);
+  const res = await fetch(API + "/upload", {
+    method: "POST",
+    headers: authHeaders(false),
+    body: form
+  });
+  if (!res.ok) throw new Error("Upload failed");
+  return await res.json();
+}
+
+/* ============================================================
+   SPOTS — CRUD
+============================================================ */
+
+let editingSpotId = null;
+
+document.getElementById("spotResetBtn").onclick = resetSpotForm;
+document.getElementById("spotSubmitBtn").onclick = () => {
+  editingSpotId ? updateSpot(editingSpotId) : addSpot();
+};
+
+/* RESET FORM */
+function resetSpotForm() {
+  editingSpotId = null;
+  document.getElementById("spotMode").innerText = "Mode: Add";
+
+  document.getElementById("title").value = "";
+  document.getElementById("tag").value = "Nature";
+  document.getElementById("history").value = "";
+  document.getElementById("lat").value = "";
+  document.getElementById("lon").value = "";
+  document.getElementById("mainImg").value = "";
+  document.getElementById("galleryImgs").value = "";
+  document.getElementById("editMainPreview").innerHTML = "";
+  document.getElementById("editGalleryPreview").innerHTML = "";
+}
+
+/* ADD SPOT */
+async function addSpot() {
+  try {
+    const title = document.getElementById("title").value.trim();
+    if (!title) return alert("Title required");
+
+    const tag = document.getElementById("tag").value;
+    const history = document.getElementById("history").value;
+    const lat = parseFloat(document.getElementById("lat").value) || null;
+    const lon = parseFloat(document.getElementById("lon").value) || null;
+
+    const mainFile = document.getElementById("mainImg").files[0];
+    if (!mainFile) return alert("Main image required");
+
+    flashStatus("Uploading main image...");
+    const mainImg = await uploadImage(mainFile);
+
+    const galleryFiles = [...document.getElementById("galleryImgs").files];
+    const gallery = [];
+    for (let f of galleryFiles) gallery.push((await uploadImage(f)).url);
+
+    const payload = {
+      title, tag, history, lat, lon,
+      img: mainImg.url,
+      images: [mainImg.url, ...gallery]
+    };
+
+    await apiFetch("/spots", {
+      method: "POST",
+      body: JSON.stringify(payload)
+    });
+
+    feed(`Created spot: ${title}`);
+    flashStatus("Spot created");
+    resetSpotForm();
+    loadSpots();
+  } catch (err) {
+    alert("Failed: " + err.message);
+  }
+}
+
+/* LOAD SPOTS */
+async function loadSpots() {
+  try {
+    const data = await apiFetch("/spots", { method: "GET" });
+    const wrap = document.getElementById("spotsListWrap");
+    wrap.innerHTML = "";
+
+    if (!data.length) {
+      wrap.innerHTML = "<div class='muted center'>No spots found</div>";
+      return;
+    }
+
+    data.forEach(s => {
+      wrap.innerHTML += `
+        <div class="list-item">
+          <img src="${s.img}">
+          <div class="meta">
+            <h4>${s.title}</h4>
+            <p class="muted">${s.tag}</p>
+            <div class="actions">
+              <button class="btn secondary" onclick="startEditSpot('${s.id}')">Edit</button>
+              <button class="btn" style="background:#ff4d4d" onclick="removeSpot('${s.id}')">Delete</button>
+            </div>
+          </div>
+        </div>
+      `;
+    });
+
+    feed(`Loaded ${data.length} spots`);
+
+  } catch (err) {
+    console.error(err);
+  }
+}
+
+/* START EDIT SPOT */
+async function startEditSpot(id) {
+  try {
+    const s = await apiFetch(`/spots/${id}`, { method: "GET" });
+    editingSpotId = id;
+
+    document.getElementById("spotMode").innerText = "Mode: Update";
+    document.getElementById("title").value = s.title;
+    document.getElementById("tag").value = s.tag;
+    document.getElementById("history").value = s.history;
+    document.getElementById("lat").value = s.lat;
+    document.getElementById("lon").value = s.lon;
+
+    document.getElementById("editMainPreview").innerHTML =
+      `<img src="${s.img}" style="width:220px;height:140px;border-radius:8px">`;
+
+    const g = document.getElementById("editGalleryPreview");
+    g.innerHTML = "";
+
+    (s.images || []).forEach((u, idx) => {
+      g.innerHTML += `
+        <div style="position:relative;margin-right:8px">
+          <img src="${u}" style="width:84px;height:64px;border-radius:6px">
+          <button onclick="deleteGalleryImage('${id}',${idx})"
+            style="position:absolute;top:-6px;right:-6px;background:#ff4d4d;color:white;border:none;border-radius:50%;width:22px;height:22px;">×</button>
+        </div>`;
+    });
+
+    setActive("addSpot");
+
+  } catch (err) {
+    alert(err.message);
+  }
+}
+
+/* UPDATE SPOT */
+async function updateSpot(id) {
+  try {
+    const title = document.getElementById("title").value.trim();
+    if (!title) return alert("Title required");
+
+    const tag = document.getElementById("tag").value;
+    const history = document.getElementById("history").value;
+    const lat = parseFloat(document.getElementById("lat").value) || null;
+    const lon = parseFloat(document.getElementById("lon").value) || null;
+
+    const existing = await apiFetch(`/spots/${id}`, { method: "GET" });
+
+    let body = { title, tag, history, lat, lon };
+
+    const mainFile = document.getElementById("mainImg").files[0];
+    if (mainFile) body.img = (await uploadImage(mainFile)).url;
+    else body.img = existing.img;
+
+    const newGalleryFiles = [...document.getElementById("galleryImgs").files];
+    if (newGalleryFiles.length) {
+      const urls = [];
+      for (let f of newGalleryFiles) urls.push((await uploadImage(f)).url);
+      body.images = [...existing.images, ...urls];
+    } else {
+      body.images = existing.images;
+    }
+
+    await apiFetch(`/spots/${id}`, {
+      method: "PUT",
+      body: JSON.stringify(body)
+    });
+
+    flashStatus("Updated");
+    resetSpotForm();
+    loadSpots();
+
+  } catch (err) {
+    alert("Update failed: " + err.message);
+  }
+}
+
+/* DELETE SPOT */
+async function removeSpot(id) {
+  if (!confirm("Delete this spot?")) return;
+  await apiFetch(`/spots/${id}`, {
+    method: "DELETE"
+  });
+  flashStatus("Deleted");
+  loadSpots();
+}
+
+/* DELETE GALLERY IMAGE */
+async function deleteGalleryImage(id, idx) {
+  const s = await apiFetch(`/spots/${id}`, { method: "GET" });
+  s.images.splice(idx, 1);
+
+  await apiFetch(`/spots/${id}`, {
+    method: "PUT",
+    body: JSON.stringify({ images: s.images })
+  });
+
+  startEditSpot(id);
+}
+
+/* ============================================================
+   EVENTS CRUD 
+============================================================ */
+
+let editingEventId = null;
+
+document.getElementById("eventResetBtn").onclick = () => {
+  editingEventId = null;
+  document.getElementById("eventMode").innerText = "Mode: Add";
+  document.getElementById("eventTitle").value = "";
+  document.getElementById("eventLocation").value = "";
+  document.getElementById("eventDate").value = "";
+  document.getElementById("eventDesc").value = "";
+};
+
+document.getElementById("eventSubmitBtn").onclick = () => {
+  editingEventId ? updateEvent(editingEventId) : addEvent();
+};
+
+/* ADD EVENT */
+async function addEvent() {
+  const title = document.getElementById("eventTitle").value.trim();
+  const location = document.getElementById("eventLocation").value;
+  const date = document.getElementById("eventDate").value;
+  const desc = document.getElementById("eventDesc").value;
+
+  await apiFetch("/events", {
+    method: "POST",
+    headers: authHeaders(true),
+    body: JSON.stringify({ title, location, date, desc })
+  });
+
+  flashStatus("Event created");
+  document.getElementById("eventResetBtn").click();
+  loadEvents();
+}
+
+/* LOAD EVENTS */
+async function loadEvents() {
+  const data = await apiFetch("/events", { method: "GET" });
+  const wrap = document.getElementById("eventsListWrap");
+  wrap.innerHTML = "";
+
+  data.forEach(ev => {
+    wrap.innerHTML += `
+      <div class="list-item">
+        <div class="meta">
+          <h4>${ev.title}</h4>
+          <p class="muted">${ev.location} • ${ev.date}</p>
+          <div class="actions">
+            <button class="btn secondary" onclick="startEditEvent('${ev.id}')">Edit</button>
+            <button class="btn" style="background:#ff4d4d" onclick="removeEvent('${ev.id}')">Delete</button>
+          </div>
+        </div>
+      </div>
+    `;
+  });
+}
+
+/* EDIT EVENT */
+async function startEditEvent(id) {
+  const ev = await apiFetch(`/events/${id}`, { method: "GET" });
+  editingEventId = id;
+
+  document.getElementById("eventMode").innerText = "Mode: Update";
+  document.getElementById("eventTitle").value = ev.title;
+  document.getElementById("eventLocation").value = ev.location;
+  document.getElementById("eventDate").value = ev.date;
+  document.getElementById("eventDesc").value = ev.desc;
+
+  setActive("addEvent");
+}
+
+/* UPDATE EVENT */
+async function updateEvent(id) {
+  const title = document.getElementById("eventTitle").value;
+  const location = document.getElementById("eventLocation").value;
+  const date = document.getElementById("eventDate").value;
+  const desc = document.getElementById("eventDesc").value;
+
+  await apiFetch(`/events/${id}`, {
+    method: "PUT",
+    body: JSON.stringify({ title, location, date, desc })
+  });
+
+  flashStatus("Updated");
+  document.getElementById("eventResetBtn").click();
+  loadEvents();
+}
+
+/* DELETE EVENT */
+async function removeEvent(id) {
+  if (!confirm("Delete this event?")) return;
+
+  await apiFetch(`/events/${id}`, {
+    method: "DELETE",
+  });
+
+  flashStatus("Deleted");
+  loadEvents();
+}
+
+/* INIT */
+(async function init() {
+  setActive("manageSpots");
+  await loadSpots();
+  await loadEvents();
+  flashStatus("Admin loaded");
+})();
+
+// Make functions globally accessible for HTML onclick
+window.startEditSpot = startEditSpot;
+window.removeSpot = removeSpot;
+window.deleteGalleryImage = deleteGalleryImage;
+window.startEditEvent = startEditEvent;
+window.removeEvent = removeEvent;
+
+
+}); // <-- END DOMContentLoaded
+
+</script>
+
+
+</body>
+</html>

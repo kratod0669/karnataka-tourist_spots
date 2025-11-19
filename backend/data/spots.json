@@ -1,0 +1,183 @@
+[
+  {
+    "id": "0a6fc33d-4bca-4f73-bf71-8ef2c23aa21b",
+    "title": "Mysore Palace",
+    "tag": "Heritage",
+    "lat": 12.3051,
+    "lon": 76.6551,
+    "img": "https://wallpaperaccess.com/full/5515777.jpg",
+    "desc": "Iconic royal palace, arts & Dasara.",
+    "history": "Mysore Palace, also known as Amba Vilas Palace, is one of the most visited monuments in India. Built in 1912 in Indo-Saracenic architecture, it was the seat of the Wadiyar dynasty. The palace is world-famous for its illumination during Dasara, where more than 100,000 lights glow, making it a breathtaking sight..",
+    "images": [
+      "https://i.pinimg.com/736x/36/36/c8/3636c8482749dd3d2b45d62ab0e9c66a.jpg",
+      "http://localhost:3000/images/spots/1763393954027_Mysuru2.jpg",
+      "http://localhost:3000/images/spots/1763393954067_mysuru1.jpg",
+      "http://localhost:3000/images/spots/1763478324148_mysuru3.jpg"
+    ]
+  },
+  {
+    "id": "8f22441c-9a44-4de0-a6b6-c2d21142db9a",
+    "title": "Jog Falls",
+    "tag": "Nature",
+    "lat": 14.2333,
+    "lon": 74.5754,
+    "img": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRQozPtSh69ZVybBOGpD9qiwlUQSeGSVpNPqg&s",
+    "desc": "One of India’s highest waterfalls.",
+    "history": "Jog Falls, created by the Sharavathi River, is one of the tallest untiered waterfalls in India. During monsoons, it transforms into a massive wall of water. The four cascades — Raja, Rani, Roarer, and Rocket — makes the falls visually mesmerising.",
+    "images": [
+      "http://localhost:3000/images/spots/1763485327944_Jogfalls3.jpeg",
+      "http://localhost:3000/images/spots/1763485327963_Jogfalls2.jpg",
+      "http://localhost:3000/images/spots/1763485327978_Jogfalls1.jpeg"
+    ]
+  },
+  {
+    "id": "c50ed3a4-8e65-4dbd-9b8a-33f7e23cad26",
+    "title": "Coorg (Kodagu)",
+    "tag": "Relax",
+    "lat": 12.3375,
+    "lon": 75.806,
+    "img": "https://d2rdhxfof4qmbb.cloudfront.net/wp-content/uploads/2024/02/pexels-photo-612999-1024x678.jpeg",
+    "desc": "Tea gardens and tranquil nature.",
+    "history": "Coorg, known as the Scotland of India, is a misty hill station famous for its coffee plantations, green valleys, waterfalls, and the unique Kodava culture. Popular attractions include Abbey Falls, Raja’s Seat, and Talacauvery — source of river Kaveri.",
+    "images": [
+      "http://localhost:3000/images/spots/1763487302036_Coorg1.jpeg",
+      "http://localhost:3000/images/spots/1763487302060_Coorg2.jpeg",
+      "http://localhost:3000/images/spots/1763487302076_Coorg3.jpeg"
+    ]
+  },
+  {
+    "id": "8275d7e8-96be-4ac4-9ee5-8ac390b0eb02",
+    "title": "Hampi",
+    "tag": "Heritage",
+    "lat": 15.335,
+    "lon": 76.46,
+    "img": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSxk_zrnxxb3dV69QC2dMoON-ZVVbNGmS-SRQ&s",
+    "desc": "UNESCO ruins & ancient temples.",
+    "history": "Hampi, capital of the Vijayanagara Empire, was once the richest city in India. Its ruins include temples, palaces, elephant stables, and the famous stone chariot. Virupaksha Temple is one of the oldest functioning temples in India.",
+    "images": [
+      "http://localhost:3000/images/spots/1763487434204_Hampi2.jpeg",
+      "http://localhost:3000/images/spots/1763487434225_Hampi3.jpeg",
+      "http://localhost:3000/images/spots/1763487434239_Hampi1.jpeg"
+    ]
+  },
+  {
+    "id": "f6f535a3-958b-49ed-a946-607be36a5600",
+    "title": "Bijapur (Gol Gumbaz)",
+    "tag": "Heritage",
+    "lat": 16.8302,
+    "lon": 75.71,
+    "img": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT490Z43wUk_3Ddc5FeWP_tCg0Dwhxwn5tTrQ&s",
+    "desc": "Historic monument known for whispering gallery.",
+    "history": "Gol Gumbaz in Bijapur is the mausoleum of King Mohammed Adil Shah. The dome is the second largest in the world that stands without pillars. Its Whispering Gallery is a famous acoustic marvel where even the softest sounds echo multiple times.",
+    "images": [
+      "http://localhost:3000/images/spots/1763487886487_Golgumbaz3.jpeg",
+      "http://localhost:3000/images/spots/1763487886518_Golgumbaz1.jpeg",
+      "http://localhost:3000/images/spots/1763487886533_Golgumbaz2.jpeg"
+    ]
+  },
+  {
+    "id": "933f4d07-1f4a-426d-a505-0ea2ffe71b47",
+    "title": "Nandi Hills",
+    "tag": "Nature",
+    "lat": 13.3702,
+    "lon": 77.6835,
+    "img": "https://media1.thrillophilia.com/filestore/60zv3p7hoj9ihglp7igcbaha2zi0_1575010669_shutterstock_652879903.jpg",
+    "desc": "Hill fortress — sunrise point.",
+    "history": "Nandi Hills served as the summer retreat of Tipu Sultan. Known for its breathtaking sunrise views, it is one of the most visited hill stations near Bengaluru. Attractions include Tipu’s Drop, Yoga Nandeeshwara Temple, and paragliding spots.",
+    "images": [
+      "http://localhost:3000/images/spots/1763487928218_Nandihills1.jpeg",
+      "http://localhost:3000/images/spots/1763487928243_Nandihills3.jpeg",
+      "http://localhost:3000/images/spots/1763487928259_Nandihills2.jpeg"
+    ]
+  },
+  {
+    "id": "f4138e6a-73ed-40d0-9648-dc62685ded73",
+    "title": "Udupi",
+    "tag": "Relax",
+    "lat": 13.3325,
+    "lon": 74.7462,
+    "img": "https://tintonresorts.com/wp-content/uploads/2023/11/udupi.jpg",
+    "desc": "Famous for temples & beaches.",
+    "history": "Udupi is home to the Krishna Mutt, one of the most important pilgrimage sites in India. It is also known for St. Mary’s Island, Malpe Beach, and its unique Udupi cuisine which became world-famous.",
+    "images": [
+      "http://localhost:3000/images/spots/1763487951423_Udupi1.jpeg",
+      "http://localhost:3000/images/spots/1763487951456_Udupi2.jpeg",
+      "http://localhost:3000/images/spots/1763487951469_Udupi3.jpeg"
+    ]
+  },
+  {
+    "id": "59ecd3a5-6ee2-4ea9-b87b-84e6b2e9848e",
+    "title": "Dandeli Wildlife Sanctuary",
+    "tag": "Adventure",
+    "lat": 15.2663,
+    "lon": 74.6175,
+    "img": "https://diplomatvisa.com/wp-content/uploads/2024/12/Best-Places-to-Visit-in-Dandeli.jpg",
+    "desc": "River rafting and jungle adventures.",
+    "history": "Dandeli Wildlife Sanctuary is a paradise for adventure lovers. Surrounded by the Kali River, dense forests, and rare wildlife, it is famous for river rafting, jungle safaris, and night camps.",
+    "images": [
+      "http://localhost:3000/images/spots/1763487973062_Dandeli3.jpeg",
+      "http://localhost:3000/images/spots/1763487973085_Dandeli1.jpeg",
+      "http://localhost:3000/images/spots/1763487973103_Dandeli2.jpeg"
+    ]
+  },
+  {
+    "id": "bc1d100d-25d2-49cf-8639-9013ab030c67",
+    "title": "Chikmagalur",
+    "tag": "Nature",
+    "lat": 13.3152,
+    "lon": 75.7755,
+    "img": "https://images.squarespace-cdn.com/content/v1/513f18f3e4b09478fd29cb47/1440166533601-YI8FJ5YTVFJ8SPD7OXFC/unique+experiences+in+chikmagalur",
+    "desc": "Coffee plantations & hills.",
+    "history": "Chikmagalur is Karnataka’s top coffee district and home to Mullayanagiri — the highest peak in the state. Its misty mountains, homestays, waterfalls, and heritage coffee estates make it a relaxing getaway.",
+    "images": [
+      "http://localhost:3000/images/spots/1763488032971_Chikmagalur1.jpeg",
+      "http://localhost:3000/images/spots/1763488032993_Chikmagalur3.jpeg",
+      "http://localhost:3000/images/spots/1763488033011_Chikmagalur2.jpeg"
+    ]
+  },
+  {
+    "id": "4b6cbf31-cde1-49f1-bd50-dde79cfd28d5",
+    "title": "Badami Cave Temples",
+    "tag": "Heritage",
+    "lat": 15.9149,
+    "lon": 75.676,
+    "img": "https://d1msew97rp2nin.cloudfront.net/prodin/tntravel/blogthumbnail/7-best-times-to-visit-badami-weather-travel-tips-c0edddbc-30b1-4a8e-a736-900a1d4213e8.jpeg",
+    "desc": "Rock-cut temples dating to 6th century.",
+    "history": "Badami was the capital of the Chalukya dynasty. Its 4 cave temples are carved into massive cliffs and dedicated to Shiva, Vishnu, Jain Tirthankaras. The Agastya Lake adds stunning beauty to the surroundings.",
+    "images": [
+      "http://localhost:3000/images/spots/1763488082481_Badami2.jpeg",
+      "http://localhost:3000/images/spots/1763488082503_Badami1.jpeg",
+      "http://localhost:3000/images/spots/1763488082518_Badami3.jpeg"
+    ]
+  },
+  {
+    "id": "c67ad037-87ab-4dc2-9c3d-bb26641c0b87",
+    "title": "Gokarna Beach",
+    "tag": "Relax",
+    "lat": 14.55,
+    "lon": 74.3167,
+    "img": "https://static2.tripoto.com/media/filter/tst/img/26369/TripDocument/1550565319_nature_37125440_1785102618237115_7948724703743442944_n.jpg",
+    "desc": "Famous coastal spiritual town.",
+    "history": "Gokarna is known for its iconic Om Beach, Kudle Beach, and the Mahabaleshwar Temple. It is a calmer alternative to Goa, attracting both pilgrims and beach lovers. Trekking between beaches is a unique experience.",
+    "images": [
+      "http://localhost:3000/images/spots/1763488304577_Gokarna1.jpeg",
+      "http://localhost:3000/images/spots/1763488304598_Gokarna2.jpeg",
+      "http://localhost:3000/images/spots/1763488304610_Gokarna3.jpeg"
+    ]
+  },
+  {
+    "id": "b464486f-a3e9-45f6-9f4c-b07dac98a6ff",
+    "title": "Murudeshwar",
+    "tag": "Heritage",
+    "lat": 14.0943,
+    "lon": 74.4894,
+    "img": "https://static.wixstatic.com/media/35364f_ff030ce419bf4d9db02d3316a846fce5~mv2.webp",
+    "desc": "Temple town with massive Shiva statue.",
+    "history": "Murudeshwar is home to the world’s second-tallest statue of Lord Shiva. The temple sits on the Arabian Sea coast, offering a spectacular view. The beach and adventurous water sports attract many tourists..",
+    "images": [
+      "http://localhost:3000/images/spots/1763488321491_Murdeshwara1.jpeg",
+      "http://localhost:3000/images/spots/1763488321509_Murdeshwara2.jpeg",
+      "http://localhost:3000/images/spots/1763488321526_Murdeshwara3.jpg"
+    ]
+  }
+]

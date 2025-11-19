@@ -1,0 +1,17 @@
+[package]
+name = "karnataka-tourism"
+version = "1.0.0"
+
+[dependencies]
+node = "18"
+
+# Tell Wasmer where package.json is
+[build]
+working-directory = "backend"
+
+[fs]
+"backend/data" = "data"
+"backend/public/images" = "images"
+
+[command]
+run = "node backend/server.js"

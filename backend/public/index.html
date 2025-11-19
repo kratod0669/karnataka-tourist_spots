@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Explore Karnataka — Eco & Cultural Tourism</title>
+
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+</head>
+
+<body>
+  <div class="container">
+
+    <!-- HEADER -->
+    <header class="site-header" role="banner">
+      <a class="brand" href="#">
+        <div class="logo">KT</div>
+        <div>
+          <div style="font-weight:700; color:var(--accent)">Karnataka Tourism</div>
+          <div style="font-size:12px; color:var(--muted)">Explore eco & cultural gems</div>
+        </div>
+      </a>
+
+      <nav>
+        <select id="langSelect" class="lang-select">
+          <option value="en">English</option>
+          <option value="kn">ಕನ್ನಡ</option>
+          <option value="hi">हिंदी</option>
+        </select>
+        <a href="#spots">Top Spots</a>
+        <a href="#map-section">Map</a>
+        <a href="#events">Events</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </header>
+
+
+    <!-- HERO SECTION -->
+    <main>
+      <section class="hero" aria-labelledby="hero-title">
+        
+        <div class="hero-card">
+          <h1 id="hero-title">Discover Karnataka — Nature, Heritage & Culture</h1>
+          <p class="lead" id="hero-desc">Explore eco-trails, majestic palaces, cascading waterfalls, and ancient ruins.</p>
+
+          <div class="cta-row">
+            <button class="btn btn-primary" id="btn-explore">Explore Top Spots</button>
+           <button class="btn btn-outline" id="btn-book" onclick="showComingSoon()">Book a Tour</button>
+          </div>
+
+          <div class="highlights">
+   <div class="btn btn-outline btn-small" id="pill-multi-wrapper" style="position:relative;">
+  <span id="pill-multi">Multilingual Support ▼</span>
+
+  <div id="multi-menu"
+       style="
+         display:none;
+         position:absolute;
+         top:42px;
+         left:0;
+         background:white;
+         border-radius:10px;
+         box-shadow:0 6px 18px rgba(0,0,0,0.15);
+         padding:6px 0;
+         width:170px;
+         z-index:200;
+       ">
+    <div class="multi-option" data-lang="en" style="padding:8px 14px; cursor:pointer;">English</div>
+    <div class="multi-option" data-lang="kn" style="padding:8px 14px; cursor:pointer;">ಕನ್ನಡ</div>
+    <div class="multi-option" data-lang="hi" style="padding:8px 14px; cursor:pointer;">हिंदी</div>
+  </div>
+</div>
+
+
+
+
+
+            <span class="pill" id="pill-events-pill" style="cursor:pointer;">Event Calendar</span>
+
+          </div>
+        </div>
+
+        <div class="hero-image">
+          <img src="https://i.pinimg.com/736x/36/36/c8/3636c8482749dd3d2b45d62ab0e9c66a.jpg" alt="">
+        </div>
+      </section>
+
+
+      <!-- SPOTS SECTION -->
+      <section id="spots">
+        <h2 id="spots-title" style="color:var(--accent); margin-top:18px;">Top Tourist Spots in Karnataka</h2>
+
+        <div style="display:flex; gap:12px; align-items:center; flex-wrap:wrap;">
+          <input id="searchInput" placeholder="Search spots (try 'Hampi')" style="padding:8px; border-radius:8px; border:1px solid #ddd; flex:1;">
+          
+          <select id="filterTag" style="padding:8px; border-radius:8px; border:1px solid #ddd;">
+            <option value="">All tags</option>
+            <option value="Heritage">Heritage</option>
+            <option value="Nature">Nature</option>
+            <option value="Relax">Relax</option>
+            <option value="Adventure">Adventure</option>
+          </select>
+
+          <button class="btn btn-primary" id="seeAllBtn">See All Tourist Places</button>
+        </div>
+
+        <div class="gallery" id="galleryGrid"></div>
+      </section>
+
+
+      <!-- MAP + EVENTS + ECO -->
+      <section id="map-section" style="margin-top:18px;">
+        <div class="row">
+
+          <!-- MAP -->
+          <div class="col panel">
+            <strong id="map-title">Interactive Map</strong>
+            <div class="small" id="map-tip">Click a card to focus a spot on the map.</div>
+
+            <div id="map" style="height:320px; margin-top:10px; border-radius:10px;"></div>
+
+            <div style="margin-top:8px;">
+              <button class="btn btn-outline" id="fitBtn">Show Visible Markers</button>
+              <button class="btn btn-outline" id="locBtn">📍 My Location</button>
+            </div>
+          </div>
+
+          <!-- EVENTS + ECO -->
+          <div class="col panel">
+
+            <strong id="events-title">Event Calendar</strong>
+            <p class="small" id="events-desc">Upcoming festivals & celebrations</p>
+
+            <div class="events-scroll-box">
+              <ul class="event-list" id="eventsList"></ul>
+            </div>
+
+            <hr>
+
+            <strong id="eco-title">Eco-Impact Meter</strong>
+            <p class="small" id="eco-desc">Shows eco-friendliness of selected spot.</p>
+
+            <select id="impactSelect"></select>
+
+            <div class="meter"><i id="meterFill"></i></div>
+            <div id="impactText" class="small"></div>
+          </div>
+
+        </div>
+      </section>
+
+
+      <!-- WHY + NEXT FESTIVAL -->
+      <section id="events" style="margin-top:22px;">
+        <div style="display:flex; gap:14px; flex-wrap:wrap; align-items:center;">
+          
+          <div style="flex:1; min-width:220px;">
+            <h3 id="why-title" style="margin:0 0 8px 0; color:var(--accent)">Why visit Karnataka?</h3>
+            <ul id="why-list" style="margin:0; color:var(--muted); line-height:1.6;">
+              <li data-i="why1">Rich cultural festivals and heritage sites</li>
+              <li data-i="why2">Protected eco-trails and wildlife sanctuaries</li>
+              <li data-i="why3">Easy route planning with maps & local guides</li>
+            </ul>
+          </div>
+
+          <div style="min-width:220px;">
+            <div style="background:var(--card-bg); padding:12px; border-radius:12px;">
+              <strong id="next-fest-title" style="color:var(--accent)">Next big festival</strong>
+              <p id="next-fest-desc" style="margin:6px 0 0 0; color:var(--muted)">
+                Hampi Utsav in Hampi — dates & events listed in the Events tab.
+              </p>
+            </div>
+          </div>
+
+        </div>
+      </section>
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer id="contact">
+      <div id="footer-email" style="margin-bottom:8px;">example@gmail.com</div>
+      <div id="footer-number" style="font-size:13px; color:#777">999999999</div>
+    </footer>
+
+  </div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="script.js"></script>
+
+  <div id="comingSoonModal" 
+     style="display:none; 
+            position:fixed; 
+            top:0; left:0; 
+            width:100%; height:100%; 
+            background:rgba(0,0,0,0.6); 
+            backdrop-filter: blur(2px);
+            z-index:1000; 
+            align-items:center;
+            justify-content:center;">
+  <div style="
+      background:white; padding:20px 30px; 
+      border-radius:12px; 
+      max-width:300px; text-align:center;
+      box-shadow:0 8px 20px rgba(0,0,0,0.15);">
+    
+    <h3 style="margin:0 0 10px; color:#6B5B95;">Coming Soon 🚀</h3>
+    <p style="margin:0; color:#666;">
+      This feature is under development.
+    </p>
+
+    <button onclick="closeComingSoon()" 
+            style="margin-top:15px; padding:8px 20px;
+            background:#6B5B95; color:white; 
+            border:none; border-radius:8px;">
+      OK
+    </button>
+  </div>
+</div>
+
+</body>
+</html>

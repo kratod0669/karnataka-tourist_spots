@@ -1,0 +1,343 @@
+/* ---------------------------------------------------
+   ROOT VARIABLES (merged old + new)
+--------------------------------------------------- */
+:root{
+  --lavender:#E6E6FA;
+  --bg-0:#fbf9ff;
+  --bg-1:#f9f5ff;
+  --card-bg: rgba(255,255,255,0.95);
+
+  --accent:#6B5B95;
+  --accent-2:#9B8AE3;
+
+  --muted:#555;
+  --max-width:1200px;
+
+  --shadow-sm:0 6px 18px rgba(107,91,149,0.12);
+  --shadow-md:0 12px 30px rgba(107,91,149,0.10);
+  --shadow-lg:0 28px 60px rgba(99,72,146,0.09);
+
+  --radius:12px;
+  --transition:360ms cubic-bezier(.2,.9,.3,1);
+}
+
+/* ---------------------------------------------------
+   GLOBAL
+--------------------------------------------------- */
+html,body{
+  height:100%;
+  margin:0;
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto;
+  background: linear-gradient(180deg, var(--bg-0), var(--bg-1));
+  color:#222;
+  -webkit-font-smoothing:antialiased;
+}
+.container{
+  max-width:var(--max-width);
+  margin:24px auto;
+  padding:20px;
+}
+
+/* ---------------------------------------------------
+   HEADER + BRAND
+--------------------------------------------------- */
+header.site-header{
+  display:flex;
+  align-items:center;
+  gap:18px;
+  justify-content:space-between;
+  margin-bottom:18px;
+}
+.brand{
+  display:flex; gap:12px; align-items:center;
+  text-decoration:none; color:inherit;
+}
+.logo{
+  width:56px; height:56px; border-radius:12px;
+  background:linear-gradient(135deg,#9B8AE3,#CDA4FF);
+  display:flex; align-items:center; justify-content:center;
+  color:white; font-weight:700; font-size:18px;
+  box-shadow:var(--shadow-sm);
+}
+nav a{
+  text-decoration:none; color:var(--muted);
+  margin-left:12px; font-size:14px;
+}
+
+.lang-select{
+  padding:7px 10px;
+  border-radius:8px;
+  border:1px solid rgba(107,91,149,0.12);
+  background:white;
+  font-weight:600;
+}
+
+/* ---------------------------------------------------
+   HERO
+--------------------------------------------------- */
+.hero{
+  display:grid; grid-template-columns: 1fr 420px;
+  gap:20px; align-items:center;
+}
+.hero-card{
+  background:var(--card-bg);
+  padding:18px;
+  border-radius:12px;
+  box-shadow:var(--shadow-md);
+  transition:var(--transition);
+}
+.hero-card:hover{
+  transform:translateY(-6px);
+  box-shadow:var(--shadow-lg);
+}
+
+h1{
+  margin:0 0 10px 0;
+  font-size:26px;
+  color:var(--accent);
+}
+p.lead{
+  margin:0 0 14px 0;
+  color:#333;
+  line-height:1.5;
+}
+
+.cta-row{
+  display:flex; gap:10px; flex-wrap:wrap;
+}
+.btn{
+  padding:9px 14px; border-radius:10px;
+  border:0; cursor:pointer; font-weight:600;
+  transition:var(--transition);
+}
+.btn:hover{
+  transform:translateY(-3px);
+}
+.btn-primary{
+  background:var(--accent); color:white;
+  box-shadow:0 8px 20px rgba(107,91,149,0.20);
+}
+.btn-outline{
+  background:transparent;
+  border:1px solid rgba(107,91,149,0.20);
+  color:var(--accent);
+}
+
+.hero-image{
+  border-radius:12px; width:100%; height:100%;
+  min-height:260px; overflow:hidden;
+  box-shadow:var(--shadow-md);
+}
+.hero-image img{
+  width:100%; height:100%; object-fit:cover; display:block;
+}
+
+/* ---------------------------------------------------
+   HIGHLIGHT PILLS
+--------------------------------------------------- */
+.highlights{
+  margin-top:12px;
+  display:flex; gap:10px; flex-wrap:wrap;
+}
+.pill{
+  padding:7px 10px;
+  background:linear-gradient(90deg, rgba(107,91,149,0.08), rgba(189,164,255,0.04));
+  border-radius:999px;
+  font-size:13px;
+  color:var(--accent);
+  border:1px solid rgba(107,91,149,0.06);
+}
+
+/* ---------------------------------------------------
+   GALLERY
+--------------------------------------------------- */
+.gallery{
+  margin-top:20px;
+  display:grid;
+  grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+  gap:14px;
+}
+.card{
+  border-radius:12px; overflow:hidden;
+  background:var(--card-bg); position:relative;
+  min-height:180px;
+  display:flex; flex-direction:column; justify-content:flex-end;
+  box-shadow:var(--shadow-sm);
+  transition:var(--transition);
+}
+.card:hover{
+  transform:translateY(-8px);
+  box-shadow:var(--shadow-lg);
+}
+.card img{
+  width:100%; height:100%;
+  object-fit:cover; position:absolute; inset:0;
+}
+.card .overlay{
+  position:relative;
+  z-index:2;
+  padding:12px;
+  background:linear-gradient(0deg, rgba(0,0,0,0.45), transparent 40%);
+  color:white;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+.badge{
+  background:rgba(255,255,255,0.12);
+  padding:6px 10px;
+  border-radius:8px;
+  font-size:13px;
+}
+
+/* ---------------------------------------------------
+   PANELS
+--------------------------------------------------- */
+.panel{
+  background:var(--card-bg);
+  padding:14px;
+  border-radius:12px;
+  box-shadow:0 8px 20px rgba(0,0,0,0.04);
+  margin-top:14px;
+}
+.row{
+  display:flex; gap:12px;
+  flex-wrap:wrap; align-items:flex-start;
+}
+.col{
+  flex:1; min-width:260px;
+}
+
+/* ---------------------------------------------------
+   EVENTS
+--------------------------------------------------- */
+.small{ font-size:13px; color:var(--muted); }
+
+.events-scroll-box{
+  max-height:210px;
+  overflow-y:auto;
+  padding-right:6px;
+}
+.event-list{
+  list-style:none; padding:0; margin:0;
+  display:flex; flex-direction:column; gap:8px;
+}
+.event-list li{
+  padding:8px;
+  border-radius:8px;
+  background:linear-gradient(90deg, rgba(107,91,149,0.02), rgba(189,164,255,0.01));
+  display:flex; justify-content:space-between; align-items:center;
+  box-shadow:0 3px 10px rgba(0,0,0,0.04);
+}
+
+/* Nice scrollbar */
+.events-scroll-box::-webkit-scrollbar{ width:6px; }
+.events-scroll-box::-webkit-scrollbar-track{ background:rgba(0,0,0,0.05); border-radius:4px; }
+.events-scroll-box::-webkit-scrollbar-thumb{ background:#6B5B95; border-radius:4px; }
+
+/* ---------------------------------------------------
+   ECO IMPACT METER
+--------------------------------------------------- */
+.eco-impact-section{ margin-top:25px; }
+
+.meter{
+  height:12px; background:#eee;
+  border-radius:999px; overflow:hidden;
+}
+.meter > i{
+  display:block; height:100%;
+  background:linear-gradient(90deg,#6EE7B7,#34D399);
+  width:0%;
+  transition:width 600ms ease;
+}
+
+/* ---------------------------------------------------
+   UPLOAD GRID (from your old CSS)
+--------------------------------------------------- */
+.uploads-grid{
+  display:grid;
+  grid-template-columns: repeat(auto-fit,minmax(120px,1fr));
+  gap:8px; margin-top:10px;
+}
+.uploads-grid img{
+  width:100%; height:90px; object-fit:cover;
+  border-radius:8px;
+}
+
+/* ---------------------------------------------------
+   FOOTER
+--------------------------------------------------- */
+footer{
+  margin-top:18px;
+  text-align:center;
+  color:var(--muted);
+  font-size:13px;
+  padding:12px 0;
+}
+
+/* ---------------------------------------------------
+   RESPONSIVE
+--------------------------------------------------- */
+@media (max-width:920px){
+  .hero{ grid-template-columns:1fr; }
+  .hero-image{ min-height:200px; }
+}
+
+/* ---------------------------------------------------
+   REVEAL ANIMATION CLASSES
+--------------------------------------------------- */
+.is-hidden{
+  opacity:0;
+  transform:translateY(16px);
+  transition: all 680ms cubic-bezier(.2,.9,.3,1);
+}
+.is-visible{
+  opacity:1;
+  transform:translateY(0);
+}
+.multi-option:hover {
+  background: rgba(107, 91, 149, 0.1);
+}
+
+/* optional for pill but cleaner*/
+#pill-multi-wrapper {
+  display:inline-block;
+}
+
+#pill-multi {
+  color:var(--accent);
+}
+
+#multi-menu .multi-option:hover {
+  background:rgba(107,91,149,0.1);
+}
+
+/* to make the multilingual button small*/
+.btn-small {
+  padding: 6px 12px !important;
+  font-size: 13px !important;
+  border-radius: 8px !important;
+  height: auto !important;
+  line-height: normal !important;
+}
+
+.btn-small:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(107, 91, 149, 0.15);
+}
+
+/* */
+.details-gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.details-gallery img {
+  width: 100%;
+  height: 140px;
+  object-fit: cover;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
